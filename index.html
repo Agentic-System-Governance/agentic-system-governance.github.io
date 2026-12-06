@@ -3,41 +3,281 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#fafaf6">
-  <meta name="description" content="Explore five responsibilities for governing agentic systems: mandate alignment, execution oversight, fault resolution, multi-agent coordination, and auditability assurance.">
-  <title>Governance Wiki · Agentic System Governance</title>
+  <meta name="theme-color" content="#eaf0fe">
+  <title>Governing Agentic Systems · Survey coming December 2026</title>
+  <meta name="description" content="A survey on governing agentic systems: five operational responsibilities, model- and harness-level mechanisms, and practice across seven application domains. Coming December 2026, with a library of 723 papers and 20 policy instruments.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://agentic-system-governance.github.io/">
+  <meta property="og:title" content="Governing Agentic Systems: Foundations, Responsibilities, Mechanisms, and Practice">
+  <meta property="og:description" content="New survey, coming December 2026. Five governance responsibilities, model- and harness-level mechanisms, seven application domains, and a library of 723 papers.">
+  <meta property="og:image" content="https://agentic-system-governance.github.io/assets/landing/overview-1200.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261030-pol">
-  <script defer src="assets/i18n.js"></script>
-  <script defer src="assets/content.js?v=20261030-pol"></script>
-  <script defer src="assets/lab.js?v=20261030-pol"></script>
-  <script defer src="assets/app.js?v=20261030-pol"></script>
+  <link rel="stylesheet" href="assets/landing/landing.css?v=20261206b">
+  <script defer src="assets/landing/landing.js?v=20261206"></script>
+  <script defer src="assets/landing/hero.js?v=20261206b"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="sidebar-scrim" id="sidebar-scrim"></div>
-<aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-  <a class="brand" href="#/" aria-label="Governance Wiki home"><svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11" stroke="currentColor" stroke-width="1.4"/><path d="M12 13h7l3 3 3-3h7v17h-7l-3 3-3-3h-7zM22 16v17" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 19h3m-3 5h3m8-5h3m-3 5h3" stroke="currentColor" stroke-width="1.3"/></svg><span>Governance <em>Wiki</em><small>AGENTIC SYSTEMS</small></span></a>
-  <button class="search-trigger" id="search-trigger"><span data-icon="search"></span><span id="search-trigger-label">Search the Wiki</span><kbd>⌘ K</kbd></button>
-  <nav id="sidebar-nav"></nav>
-  <a class="sidebar-progress" href="#/progress"><span class="progress-caption"><span id="progress-caption-label">Your reading journey</span><span id="progress-count">0 / 11</span></span><span class="progress-track"><span id="progress-fill"></span></span><span class="progress-sub"><span id="progress-sub-label">One idea at a time</span><span>↗</span></span></a>
-  <div class="sidebar-foot"><span class="status-dot"></span><span id="sidebar-foot-label">A growing field guide</span><span>v0.1</span></div>
-</aside>
-<div class="workspace">
-  <header class="topbar">
-    <button id="menu-toggle" class="icon-button mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar" data-icon="menu"></button>
-    <div class="breadcrumb"><span id="breadcrumb-root">Knowledge base</span><span class="crumb-divider">/</span><strong id="breadcrumb-current">Explore</strong></div>
-    <nav class="top-nav" aria-label="Main navigation"><a href="#/" data-top="home">Explore</a><a href="#/path" data-top="path">Learning path</a><a href="#/lab" data-top="lab"><span id="top-lab-label">Lab</span><span class="tiny-dot"></span></a><a href="resources.html" data-top="library" id="top-library-label">Paper library</a></nav>
-    <div class="top-actions">
-      <nav class="language-switch" aria-label="Language"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-label="Read in English">EN</a><span aria-hidden="true">/</span><a href="?lang=zh" data-language="zh" lang="zh-CN" hreflang="zh-CN" aria-label="用中文阅读">中文</a></nav>
-      <a class="github-link" href="https://github.com/Agentic-System-Governance/agentic-system-governance.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><span data-icon="github"></span><span>GitHub</span><span class="external-arrow">↗</span></a><span class="top-separator"></span><button class="icon-button" id="theme-toggle" aria-label="Switch to dark mode" data-icon="moon"></button>
+
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/landing/mascot.png" alt="" width="30" height="30">Agentic System Governance</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#overview">Survey</a>
+      <a href="#responsibilities">Responsibilities</a>
+      <a href="#mechanisms">Mechanisms</a>
+      <a href="resources.html#papers">Papers</a>
+      <a href="resources.html#policies">Policies</a>
+    </nav>
+    <a class="gh-pill" href="https://github.com/Agentic-System-Governance/agentic-system-governance.github.io" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>New survey · Coming December 2026</span>
+        <h1>Governing Agentic Systems</h1>
+        <p class="subtitle">Foundations, Responsibilities, Mechanisms, and Practice</p>
+        <p class="lead">Agentic systems now edit files, call services, and hand work to other agents, and their effects can outlast a run. <strong>How do we build governance into an agentic system that runs autonomously for long periods?</strong></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="resources.html#papers">Browse 723 papers<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/Agentic-System-Governance/agentic-system-governance.github.io" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m10 2.5 2.3 4.7 5.2.8-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L2.5 8l5.2-.8z"/></svg>Star to get notified</a>
+        </div>
+        <p class="hero-meta">Previewed at the NeurIPS 2026 tutorial · Full paper on arXiv in December</p>
+      </div>
+      <div class="hero-art">
+        <svg id="gov" class="gov" viewBox="40 14 520 474" role="img" aria-labelledby="gov-title">
+          <title id="gov-title">An agent acts on files, a shell, APIs, the web, and another agent. Every action crosses a governance ring of five responsibilities: mandate, oversight, recovery, multi-agent interaction, and audit. Actions are allowed, paused for human approval, denied, handed off with narrowed scope, or rolled back, and each one is recorded.</title>
+          <defs>
+            <radialGradient id="gov-bg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".62" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          </defs>
+        </svg>
+        <div class="trace" aria-hidden="true">
+          <div class="trace-head"><span class="live"></span>Governance trace<span class="run" id="gov-run"></span></div>
+          <ol id="gov-log"></ol>
+        </div>
+      </div>
     </div>
-  </header>
-  <main id="main" tabindex="-1"></main>
-  <footer class="site-footer"><a href="#/">Governance Wiki</a><span id="footer-message">Understand the decisions behind accountable autonomous action.</span><a href="#/article/survey-map"><span id="footer-sources-label">Sources and editorial notes</span><span> ↗</span></a></footer>
-</div>
-<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-dialog-head"><span data-icon="search"></span><label class="sr-only" id="search-title" for="search-input">Search the Wiki</label><input id="search-input" type="search" placeholder="Search concepts, questions, or keywords…" autocomplete="off"><button class="small-button" id="search-close" aria-label="Close search">Esc</button></div><div id="search-results"></div><div class="search-dialog-foot"><span id="search-scope-label">Search all 11 articles</span><span id="search-dismiss-label">Press Esc to close</span></div></dialog>
-<div class="toast" id="toast" role="status"></div>
-<noscript><p class="noscript">Enable JavaScript to read the interactive Wiki, or open the <a href="content/en/foundations.md">Markdown articles</a>.</p></noscript>
+  </section>
+
+  <div class="logos">
+    <div class="wrap">
+      <p>A collaboration across</p>
+      <div class="logo-row">
+        <img src="assets/landing/logos/01-astar_cfar.png" alt="A*STAR Centre for Frontier AI Research" loading="lazy">
+        <img src="assets/landing/logos/02-nus.png" alt="National University of Singapore" loading="lazy">
+        <img src="assets/landing/logos/03-ntu.png" alt="Nanyang Technological University, Singapore" loading="lazy">
+        <img class="sq" src="assets/landing/logos/04-cmu.png" alt="Carnegie Mellon University" loading="lazy">
+        <img src="assets/landing/logos/05-nju.png" alt="Nanjing University" loading="lazy">
+        <img src="assets/landing/logos/06-agibot.png" alt="AGIBOT" loading="lazy">
+        <img src="assets/landing/logos/07-ant_intl.png" alt="Ant International" loading="lazy">
+        <img src="assets/landing/logos/08-baidu.png" alt="Baidu" loading="lazy">
+        <img class="sq" src="assets/landing/logos/09-aws.png" alt="Amazon Web Services" loading="lazy">
+        <img src="assets/landing/logos/10-baai.png" alt="Beijing Academy of Artificial Intelligence" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="overview">
+    <div class="wrap">
+      <p class="kicker reveal">The survey at a glance</p>
+      <h2 class="reveal">From applicable requirements to controls and evidence</h2>
+      <p class="intro reveal">Laws, standards, and contracts constrain what an agentic system may do. The model proposes, the harness dispatches, refuses, defers, or escalates, and the effects reach shared files, services, and records. The survey follows that path from requirements to the controls and evidence that keep the system accountable.</p>
+      <figure class="figure-card reveal" style="margin:0">
+        <img id="overview-img" src="assets/landing/overview-1200.jpg" srcset="assets/landing/overview-1200.jpg 1200w, assets/landing/overview.jpg 2400w" sizes="(max-width: 1200px) 100vw, 1160px" width="1200" height="800" loading="lazy" alt="Overview of the survey. Applicable requirements (laws, treaties, standards and guidance, contracts and policies) apply before first use, during operation, and after an incident. At the center, an agentic system in which the model proposes and the harness dispatches to sandboxed tools that act on the environment, with skills, memory, context, and a task mandate. Model-level and harness-level mechanisms are covered in Chapter 4. People and institutions exercise five governance responsibilities, covered in Chapter 3. Seven application domains are covered in Chapter 5.">
+        <a class="zoom" href="assets/landing/overview.jpg" target="_blank" rel="noopener">View full size ↗</a>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote>“Authorization, effective intervention, and permission to resume <em>each require evidence of their own.</em>”</blockquote>
+        <figcaption>A result that recurs across the survey</figcaption>
+      </figure>
+      <div class="chapters reveal">
+        <div class="chapter"><span class="num">01</span><h3>Introduction</h3><p>Why tool use, persistent state, and delegation make governance an engineering problem.</p></div>
+        <div class="chapter"><span class="num">02</span><h3>Foundations</h3><p>Agentic systems, the requirements that bind them, and the people who govern them.</p></div>
+        <div class="chapter"><span class="num">03</span><h3>Responsibilities</h3><p>Five operational responsibilities linking requirements to controls and evidence.</p></div>
+        <div class="chapter"><span class="num">04</span><h3>Mechanisms</h3><p>Model-level and harness-level controls: where each acts and how far its guarantees extend.</p></div>
+        <div class="chapter"><span class="num">05</span><h3>Practice</h3><p>Seven application domains, benchmarks by responsibility, and current toolkits and harnesses.</p></div>
+        <div class="chapter"><span class="num">06</span><h3>Open problems</h3><p>Adaptation and self-improvement, where each change calls for renewed approval.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="responsibilities">
+    <div class="wrap">
+      <p class="kicker reveal">Chapter 3 · Responsibilities</p>
+      <h2 class="reveal">Five responsibilities of governance</h2>
+      <p class="intro reveal">These are functions, not stages. They share checks and records, and a fixed program, the agent itself, or a person can carry them out. What matters is whether each one is actually met, and on what evidence.</p>
+      <div class="resp-grid">
+        <article class="resp mandate reveal">
+          <img src="assets/landing/resp/mandate.png" alt="" loading="lazy">
+          <span class="tag">3.1</span>
+          <h3>Mandate and Delegated Authority</h3>
+          <p class="claim">Mandates bind delivery commitments to execution limits and revision authority.</p>
+          <ul><li>Scope and authorization</li><li>Operational specification</li><li>Mandate maintenance</li></ul>
+        </article>
+        <article class="resp oversight reveal">
+          <img src="assets/landing/resp/oversight.png" alt="" loading="lazy">
+          <span class="tag">3.2</span>
+          <h3>Execution Oversight</h3>
+          <p class="claim">Oversight requires risk evidence, reachable controls, and outcome verification.</p>
+          <ul><li>Risk assessment</li><li>Supervisory intervention</li><li>Outcome verification</li></ul>
+        </article>
+        <article class="resp recovery reveal">
+          <img src="assets/landing/resp/recovery.png" alt="" loading="lazy">
+          <span class="tag">3.3</span>
+          <h3>Failure Recovery</h3>
+          <p class="claim">Recovery must justify corrections and the state from which work resumes.</p>
+          <ul><li>Failure diagnosis</li><li>Operational remediation</li><li>State restoration</li></ul>
+        </article>
+        <article class="resp multi reveal">
+          <img src="assets/landing/resp/multiagent.png" alt="" loading="lazy">
+          <span class="tag">3.4</span>
+          <h3>Governing Multi-Agent Interactions</h3>
+          <p class="claim">Delegated work requires clear ownership, valid prerequisites, and consistency.</p>
+          <ul><li>Task allocation and handoffs</li><li>Interaction constraints</li><li>Conflict management</li></ul>
+        </article>
+        <article class="resp audit reveal">
+          <img src="assets/landing/resp/audit.png" alt="" loading="lazy">
+          <span class="tag">3.5</span>
+          <h3>Traceability and Auditing</h3>
+          <p class="claim">Audit conclusions require evidence of conduct, authority, and applicable rules.</p>
+          <ul><li>Execution reconstruction</li><li>Authority tracing</li><li>Compliance assessment</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mechanisms">
+    <div class="wrap">
+      <p class="kicker reveal">Chapter 4 · Mechanisms</p>
+      <h2 class="reveal">Same goal, different guarantees</h2>
+      <p class="intro reveal">A job submission times out after the service has already accepted it. Whether a retry is safe depends on facts no single component holds. The survey asks, for each mechanism, where it acts, what information and authority it depends on, and how far its guarantees extend.</p>
+      <div class="mech">
+        <div class="mech-card reveal">
+          <h3>Model-level</h3>
+          <p class="where">Shape what the model proposes, through training, internal computation, and decoding.</p>
+          <p class="example"><b>Example:</b> a model trained to avoid deleting files. The protection relies on learned behavior.</p>
+          <div class="chips"><span class="chip">Training-based alignment</span><span class="chip">Activation-based control</span><span class="chip">Constrained decoding</span></div>
+        </div>
+        <div class="mech-card reveal">
+          <h3>Harness-level</h3>
+          <p class="where">Assemble context, manage state, mediate operations, and coordinate agents around the model.</p>
+          <p class="example"><b>Example:</b> an interface that rejects deletion calls. It blocks only the paths it controls.</p>
+          <div class="chips"><span class="chip">Context assembly</span><span class="chip">Memory management</span><span class="chip">Tool mediation</span><span class="chip">Skill integration</span><span class="chip">Sandboxing</span><span class="chip">Human–agent interaction</span><span class="chip">Agent loop</span><span class="chip">Multi-agent orchestration</span></div>
+        </div>
+        <div class="mech-card mech-wide reveal">
+          <h3>Co-evolution</h3>
+          <p class="where">When agents adapt and improve themselves, governance has to adapt with them.</p>
+          <div class="chips"><span class="chip">Maintenance and recovery over super-long horizons</span><span class="chip">Experience-driven self-improvement</span><span class="chip">Coupled adaptation and successor validation</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="library">
+    <div class="wrap lib">
+      <div>
+        <p class="kicker reveal">Available now</p>
+        <h2 class="reveal">Explore the library behind the survey</h2>
+        <p class="intro reveal" style="margin-bottom:28px">Every paper is filed under its section of the survey, with a summary and links to the paper, code, and citation counts. The policy map places the laws, treaties, standards, and guidance the survey draws on where they apply.</p>
+        <div class="stats reveal">
+          <div class="stat"><b data-count="723">723</b><span>papers catalogued</span></div>
+          <div class="stat"><b data-count="20">20</b><span>laws, treaties, standards, and guidance documents</span></div>
+          <div class="stat"><b>6<small style="font-size:18px"> + intl.</small></b><span>jurisdictions on the policy map</span></div>
+          <div class="stat"><b data-count="14">14</b><span>mechanism sections in Chapter 4</span></div>
+        </div>
+        <div class="lib-links reveal">
+          <a class="lib-link" href="resources.html#papers"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6"/></svg></span><span><h3>Papers</h3><p>Filter by section, mechanism, year, or code availability</p></span><span class="arrow">→</span></a>
+          <a class="lib-link" href="resources.html#stats"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span><span><h3>Stats</h3><p>How the literature is distributed across the survey</p></span><span class="arrow">→</span></a>
+          <a class="lib-link" href="resources.html#policies"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><span><h3>Policies</h3><p>A world map of the regulations and standards cited</p></span><span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="reveal" aria-hidden="true">
+        <div class="paper-demo">
+          <span class="venue">NeurIPS 2022</span>
+          <h4>Training language models to follow instructions with human feedback</h4>
+          <div class="meta">Ouyang et al. · 2022</div>
+          <div class="tags"><span class="r">§4.1.1 Training-based alignment</span><span>Supervision signals and safety objectives</span><span>Peer-reviewed</span><span>Code</span></div>
+        </div>
+        <div class="paper-demo">
+          <span class="venue">arXiv 2022</span>
+          <h4>Constitutional AI: Harmlessness from AI Feedback</h4>
+          <div class="meta">Bai et al. · 2022</div>
+          <div class="tags"><span class="r">§4.1.1 Training-based alignment</span><span>Preprint</span><span>Code</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice">
+    <div class="wrap">
+      <p class="kicker reveal">Chapter 5 · Practice</p>
+      <h2 class="reveal">Seven application domains</h2>
+      <p class="intro reveal">Governance needs look different when an agent merges code, moves money, books appointments, or moves a robot arm. For each domain, the survey examines what each of the five responsibilities requires.</p>
+      <div class="domains">
+        <div class="domain reveal"><img src="assets/landing/domains/software.png" alt="" loading="lazy"><span>Software engineering</span></div>
+        <div class="domain reveal"><img src="assets/landing/domains/science.png" alt="" loading="lazy"><span>Scientific research</span></div>
+        <div class="domain reveal"><img src="assets/landing/domains/personal.png" alt="" loading="lazy"><span>Personal assistance</span></div>
+        <div class="domain reveal"><img src="assets/landing/domains/enterprise.png" alt="" loading="lazy"><span>Enterprise services</span></div>
+        <div class="domain reveal"><img src="assets/landing/domains/health.png" alt="" loading="lazy"><span>Healthcare and medicine</span></div>
+        <div class="domain reveal"><img src="assets/landing/domains/finance.png" alt="" loading="lazy"><span>Finance</span></div>
+        <div class="domain reveal"><img src="assets/landing/domains/physical.png" alt="" loading="lazy"><span>Physical world</span></div>
+      </div>
+      <p class="practice-note reveal">Chapter 5 also reviews benchmarks organized by responsibility, and current governance toolkits, agent SDKs, and open-source harnesses.</p>
+    </div>
+  </section>
+
+  <section class="block" id="follow">
+    <div class="wrap">
+      <div class="follow reveal">
+        <div style="position:relative;z-index:1">
+          <p class="kicker">Coming December 2026</p>
+          <h2>Be the first to read it</h2>
+          <p class="intro">The full survey goes up on arXiv in December. Star or watch the repository to hear when it does, and tell us what we missed: suggestions for papers, policies, and domains are welcome.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://github.com/Agentic-System-Governance/agentic-system-governance.github.io" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m10 2.5 2.3 4.7 5.2.8-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L2.5 8l5.2-.8z"/></svg>Star on GitHub</a>
+            <a class="btn btn-ghost" href="https://github.com/Agentic-System-Governance/agentic-system-governance.github.io/issues" target="_blank" rel="noopener noreferrer">Suggest a paper</a>
+          </div>
+        </div>
+        <div class="bib">
+          <div class="bib-head"><span>Cite (arXiv ID to follow)</span><button type="button" id="copy-bib">Copy BibTeX</button></div>
+<pre id="bibtex">@article{li2026governing,
+  title   = {Governing Agentic Systems: Foundations,
+             Responsibilities, Mechanisms, and Practice},
+  author  = {Li, Yuyang and Tang, Tianyi and Hu, Jintian and
+             Hao, Haoran and Chen, Yang and Chen, Jianda and
+             He, Xin and Luo, Ziyang and Liu, Daqi and
+             Yu, Zhiwei and Guo, Lan-Zhe and Tsang, Ivor and
+             Albrecht, Stefano E. and Shao, Jie-Jing and
+             Yin, Haiyan},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block authors" id="authors">
+    <div class="wrap">
+      <p class="kicker reveal">Authors</p>
+      <p class="names reveal">Yuyang Li<sup>1,2,‡</sup>, Tianyi Tang<sup>1</sup>, Jintian Hu<sup>1,3</sup>, Haoran Hao<sup>4</sup>, Yang Chen<sup>5,6</sup>, Jianda Chen<sup>7</sup>, Xin He<sup>8</sup>, Ziyang Luo<sup>9</sup>, Daqi Liu<sup>6</sup>, Zhiwei Yu<sup>10</sup>, Lan-Zhe Guo<sup>5</sup>, Ivor Tsang<sup>1,3</sup>, Stefano E. Albrecht<sup>3</sup>, Jie-Jing Shao<sup>1,✉</sup>, Haiyan Yin<sup>1,✉</sup></p>
+      <p class="affs reveal"><sup>1</sup>A*STAR Centre for Frontier AI Research · <sup>2</sup>National University of Singapore · <sup>3</sup>Nanyang Technological University, Singapore · <sup>4</sup>Carnegie Mellon University · <sup>5</sup>Nanjing University · <sup>6</sup>AGIBOT · <sup>7</sup>Ant International · <sup>8</sup>Baidu Singapore · <sup>9</sup>Amazon Web Services · <sup>10</sup>Beijing Academy of Artificial Intelligence (BAAI)</p>
+      <p class="legend reveal">‡ Project organizer · ✉ Corresponding authors</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Agentic System Governance</span>
+    <span><a href="resources.html#papers">Papers</a> · <a href="resources.html#policies">Policies</a> · <a href="https://github.com/Agentic-System-Governance/agentic-system-governance.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Survey overview figure, full size"><img src="" alt=""></div>
 </body>
 </html>
