@@ -32,11 +32,4 @@
   document.querySelector('.figure-card .zoom').addEventListener('click', open);
   box.addEventListener('click', function () { box.classList.remove('open'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
-
-  var btn = document.getElementById('copy-bib');
-  btn.addEventListener('click', function () {
-    var text = document.getElementById('bibtex').textContent;
-    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy BibTeX'; }, 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
-  });
 })();
