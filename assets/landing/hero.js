@@ -76,11 +76,11 @@
   };
   Object.keys(NODES).forEach(function (k) {
     var n = NODES[k], p = pt(n.deg, R_NODE);
-    var w = k === 'peer' ? 100 : 86;
+    var w = k === 'peer' || k === 'human' ? 100 : 86;
     n.g = el('g', { class: 'node' + (k === 'human' ? ' human' : ''), transform: 'translate(' + p.x + ' ' + p.y + ')' }, gNodes);
     el('rect', { x: -w / 2, y: -17, width: w, height: 34, rx: 17 }, n.g);
     if (k === 'peer') {
-      el('image', { href: 'assets/landing/mascot.png', x: -w / 2 + 9, y: -10, width: 20, height: 20.5 }, n.g);
+      el('image', { href: 'assets/landing/logo-small.svg', x: -w / 2 + 9, y: -10.5, width: 20, height: 20 }, n.g);
     } else {
       el('path', { class: 'glyph', d: GLYPH[k], transform: 'translate(' + (-w / 2 + 19) + ' 0)' }, n.g);
     }
@@ -91,9 +91,30 @@
 
   el('circle', { class: 'halo', cx: C.x, cy: C.y, r: R_CORE }, gCore);
   el('circle', { class: 'core-ring', cx: C.x, cy: C.y, r: R_CORE }, gCore);
-  el('image', { href: 'assets/landing/mascot.png', x: C.x - 25, y: C.y - 33, width: 50, height: 51.25 }, gCore);
-  var coreLabel = el('text', { class: 'core-label', x: C.x, y: C.y + 31, 'text-anchor': 'middle' }, gCore);
-  coreLabel.textContent = 'AGENT';
+  drawAgent(el('g', { class: 'agent', transform: 'translate(' + (C.x - 45) + ' ' + (C.y - 45) + ') scale(.9)' }, gCore));
+
+  /* The logo, drawn inline on its 100 x 100 grid: an agent that keeps dispatching work
+     to three agents or tools in orbit. Motion is in landing.css. Mirrors logo.svg. */
+  function drawAgent(g) {
+    var orbit = el('g', { class: 'agent-orbit' }, g), N = 20, R = 39.5;
+    function on(deg, r) {
+      var a = deg * Math.PI / 180;
+      return (50 + r * Math.cos(a)).toFixed(2) + ' ' + (50 + r * Math.sin(a)).toFixed(2);
+    }
+    [[-48, '#c8102e', 8.2], [72, '#1b3d78', 7.2], [192, '#1b3d78', 7.2]].forEach(function (n) {
+      el('path', { class: 'agent-link', d: 'M' + on(n[0], 20) + 'L' + on(n[0], 34) }, orbit);
+      for (var i = 0; i < N; i++) {
+        var t = i / N, t1 = Math.min(1, (i + 1.25) / N);
+        var rgb = [[169, 43], [197, 92], [245, 171]].map(function (c) { return Math.round(c[0] + (c[1] - c[0]) * t); });
+        var a0 = n[0] - 88 * (1 - t), a1 = n[0] - 88 * (1 - t1), w0 = 0.15 + 3.05 * t, w1 = 0.15 + 3.05 * t1;
+        el('path', { fill: 'rgb(' + rgb + ')', d: 'M' + on(a0, R + w0) + 'L' + on(a1, R + w1) + 'L' + on(a1, R - w1) + 'L' + on(a0, R - w0) + 'Z' }, orbit);
+      }
+      el('circle', { r: n[2], fill: n[1], transform: 'translate(' + on(n[0], R) + ')' }, orbit);
+    });
+    el('rect', { x: 28.5, y: 30, width: 43, height: 40, rx: 14, fill: '#1b3d78' }, g);
+    var eyes = el('g', { class: 'agent-eyes' }, g);
+    [39.7, 54.7].forEach(function (x) { el('rect', { x: x, y: 44, width: 5.6, height: 12, rx: 2.8, fill: '#fff' }, eyes); });
+  }
 
   /* Trace panel and run clock */
   var log = document.getElementById('gov-log');
@@ -132,7 +153,7 @@
 
   var sim = 41 * 3600 + 12 * 60, last = null;
   (function tick(ts) {
-    if (last !== null) sim += Math.min(ts - last, 100) * 0.09;
+    if (last !== null) sim += Math.max(0, Math.min(ts - last, 100)) * 0.09;
     last = ts;
     var h = Math.floor(sim / 3600), m = Math.floor(sim / 60) % 60;
     var s = 'run ' + h + 'h ' + (m < 10 ? '0' : '') + m + 'm';

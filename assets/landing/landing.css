@@ -28,7 +28,7 @@ a { color: inherit; }
 .topbar.scrolled { background: rgba(251, 250, 247, .9); border-color: var(--line); }
 .topbar .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 17px/1.1 var(--serif); letter-spacing: -.3px; }
-.brand img { width: 30px; height: 30px; object-fit: contain; }
+.brand img { width: 38px; height: 38px; object-fit: contain; }
 .nav { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; }
 .nav a { text-decoration: none; color: var(--muted); }
 .nav a:hover { color: var(--ink); }
@@ -65,7 +65,9 @@ a { color: inherit; }
 .gov .node.err rect { fill: #ffeef0; stroke: var(--red); stroke-width: 2.4; }
 .gov .core-ring { fill: #fff; stroke: var(--blue); stroke-width: 2.2; transition: stroke .3s; filter: drop-shadow(0 8px 18px rgba(27, 61, 120, .18)); }
 .gov .core.restore .core-ring { stroke: #b04050; stroke-width: 3.5; }
-.gov .core-label { font-size: 8.5px; font-weight: 700; letter-spacing: 2px; fill: var(--blue-deep); }
+.gov .agent-orbit { transform-box: view-box; transform-origin: 50px 50px; animation: spin 9s linear infinite; }
+.gov .agent-link { fill: none; stroke: #6383cd; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: .1 5; animation: dispatch 1.1s linear infinite; }
+.gov .agent-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
 .gov .halo { fill: none; stroke: var(--blue); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: halo 3.2s ease-out infinite; }
 .gov .pulse-dot { stroke: #fff; stroke-width: 2; }
 .gov .pulse-glow { opacity: .22; }
@@ -74,6 +76,8 @@ a { color: inherit; }
 .gov .deny { stroke: var(--red); stroke-width: 3.2; stroke-linecap: round; }
 .gov .approve circle { fill: #98760f; stroke: #fff; stroke-width: 2; }
 .gov .approve path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes dispatch { to { stroke-dashoffset: -5.1; } }
+@keyframes blink { 0%, 90%, 96%, 100% { transform: none; } 93% { transform: scaleY(.1); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes halo { 0% { transform: scale(1); opacity: .4; } 100% { transform: scale(1.45); opacity: 0; } }
 
@@ -230,7 +234,7 @@ footer a:hover { color: var(--ink); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .eyebrow .dot, .gov .orbit, .gov .halo, .trace li { animation: none; }
+  .eyebrow .dot, .gov .orbit, .gov .halo, .gov .agent-orbit, .gov .agent-link, .gov .agent-eyes, .trace li { animation: none; }
   html { scroll-behavior: auto; }
 }
 
